@@ -1,46 +1,41 @@
-Markdown
-# Task Manager (CLI)
+# Dungeon Gauntlet CLI
 
-A simple command-line task manager written in Python that stores tasks locally in a `tasks.json` file.
+A turn-based text RPG written in Python. Choose a hero, fight a sequence of monsters, and try to beat the saved high score.
 
 ## Features
 
-- Add new tasks without duplicates
-- View a numbered list of saved tasks
-- Delete tasks by their number
-- Persist data between runs in `tasks.json`
+- Turn-based combat using `Character` and `Hero` classes
+- Random damage with a 20% chance of a critical hit (double damage)
+- Three actions during combat:
+  - `1` — Attack
+  - `2` — Drink a healing potion (+30 HP; two potions per run)
+  - `3` — Defend (+50 HP)
+- Three monsters fought in order: Goblin, Orc, and Dragon
+- High score saved between runs in `record.json`
 
 ## Requirements
 
-- Python 3.x (uses only the built-in `json` module)
+- Python 3.x
+- No third-party packages required
 
 ## Usage
 
-Run the script from the terminal:
+Run the game from the repository directory:
 
 ```bash
-python main.py
+python Dungeon_Gauntlet_CLI.py
+```
 
+The game asks for the hero's name, then starts the first fight. For example:
 
+```text
+Текущий рекорд: 0
+Имя героя: Alex
 
-1. Add task
-2. Show tasks
-3. Delete task
-0. Exit
-Choice: 1
-Enter task: Buy milk
+Появился Гоблин!
+Действие: 1 - атака, 2 - зелье, 3 - защита: 1
+Alex бьёт Гоблин на 12. У Гоблин осталось 28 HP
+Гоблин бьёт Alex на 5. У Alex осталось 95 HP
+```
 
-Choice: 1
-Enter task: Solve LeetCode 700
-
-Choice: 2
-1. Buy milk
-2. Solve LeetCode 700
-
-Choice: 3
-Enter task number to delete: 1
-
-Choice: 2
-1. Solve LeetCode 700
-
-Choice: 0
+The repository also includes `main.py`, a separate task manager CLI. Run it with `python main.py`.
